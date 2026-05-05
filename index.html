@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Zen Trader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sol Panel: Piyasalar -->
+        <aside class="sidebar-left glass-panel">
+            <h2 class="glow-text">PİYASALAR</h2>
+            <div id="company-list" class="company-list">
+                <!-- JS ile Doldurulacak -->
+            </div>
+        </aside>
+
+        <!-- Orta Panel: Grafik ve İşlem -->
+        <main class="main-content glass-panel">
+            <header class="main-header">
+                <div class="market-info">
+                    <div id="selected-stock-name" class="stock-name">ZEN Kripto</div>
+                    <div id="selected-stock-price" class="price">$50.00</div>
+                    <div id="selected-price-change" class="change positive">+0.00%</div>
+                </div>
+                <div class="header-right">
+                    <div class="game-time">
+                        <span class="label">OYUN ZAMANI</span>
+                        <div id="game-date" class="date-text">1 Ocak 2026</div>
+                    </div>
+                    <div class="balance-container">
+                        <span class="label">BAKİYE</span>
+                        <span id="balance">$100.00</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chart-wrapper">
+                <div class="chart-filters">
+                    <button class="filter-btn active" data-time="live">Canlı</button>
+                    <button class="filter-btn" data-time="1W">1 Hafta</button>
+                    <button class="filter-btn" data-time="1M">1 Ay</button>
+                    <button class="filter-btn" data-time="ALL">Tümü</button>
+                </div>
+                <div class="chart-container">
+                    <svg id="chart" viewBox="0 0 800 300" preserveAspectRatio="none">
+                        <line x1="0" y1="75" x2="800" y2="75" class="grid-line" />
+                        <line x1="0" y1="150" x2="800" y2="150" class="grid-line" />
+                        <line x1="0" y1="225" x2="800" y2="225" class="grid-line" />
+                        <path id="chart-area" class="chart-area" />
+                        <path id="chart-line" class="chart-line" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="trade-section">
+                <div class="trade-tabs">
+                    <button class="tab-btn active" id="tab-usd">Dolar ($) Gir</button>
+                    <button class="tab-btn" id="tab-share">Adet Gir</button>
+                </div>
+
+                <div class="amount-selector">
+                    <div class="input-row">
+                        <button class="amt-btn min-btn" data-dir="-1">-</button>
+                        <input type="number" id="trade-input" class="trade-input" value="0.00" min="0" step="1">
+                        <button class="amt-btn min-btn" data-dir="1">+</button>
+                    </div>
+                    <div class="quick-add-buttons">
+                        <button class="amt-btn quick-btn" data-val="1">+1</button>
+                        <button class="amt-btn quick-btn" data-val="10">+10</button>
+                        <button class="amt-btn quick-btn" data-val="100">+100</button>
+                        <button class="amt-btn quick-btn" id="btn-max">MAX</button>
+                    </div>
+                    <div class="fraction-info">
+                        <span id="estimate-text">Tahmini Alınacak:</span> <strong id="estimate-val">0.00</strong>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-buy" class="btn buy-btn">AL</button>
+                    <button id="btn-sell" class="btn sell-btn">SAT</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sağ Panel: Portföy, Haberler ve Geçmiş -->
+        <aside class="sidebar-right glass-panel">
+            <section class="portfolio-section">
+                <h3>Portföyüm</h3>
+                <div class="total-portfolio">
+                    <span class="label">TOPLAM PORTFÖY DEĞERİ</span>
+                    <span id="portfolio-total">$0.00</span>
+                </div>
+                <div id="portfolio-list" class="portfolio-list">
+                    <!-- JS ile Doldurulacak -->
+                </div>
+            </section>
+            
+            <section class="news-section">
+                <div class="section-header">
+                    <h3>Son Haberler</h3>
+                    <button id="btn-news-archive" class="text-btn">Arşiv</button>
+                </div>
+                <div id="latest-news" class="latest-news">
+                    <div class="empty-msg">Henüz bir haber yok...</div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <h3>İşlem Geçmişi</h3>
+                <div id="history-list" class="history-list">
+                    <!-- JS ile Doldurulacak -->
+                </div>
+            </section>
+        </aside>
+
+        <!-- Notifications Container -->
+        <div id="notifications"></div>
+    </div>
+
+    <!-- Haber Arşivi Modalı -->
+    <div id="news-archive-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Haber Arşivi</h2>
+                <button id="btn-close-modal" class="close-btn">&times;</button>
+            </div>
+            <div id="news-archive-list" class="news-archive-list">
+                <!-- JS ile Doldurulacak -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
